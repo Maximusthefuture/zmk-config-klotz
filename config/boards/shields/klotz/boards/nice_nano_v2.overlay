@@ -32,7 +32,7 @@
         compatible = "zmk,behavior-klotz-status";
         #binding-cells = <1>;
         brightness-percent = <5>;
-        /* LED 1/2/3 = NAV/SYM/ADJ on left, Alt/Shift/Ctrl on right. */
+        /* NAV/SYM/ADJ on left. Alt/Shift/Ctrl or ADJ profile on right. */
         pwms = <&pwm0 0 PWM_MSEC(1) PWM_POLARITY_NORMAL>,
                <&pwm0 1 PWM_MSEC(1) PWM_POLARITY_NORMAL>,
                <&pwm0 2 PWM_MSEC(1) PWM_POLARITY_NORMAL>;
