@@ -1,37 +1,56 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/docs/images/KLOTZ_font_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="/docs/images/KLOTZ_font_bright.svg">
-  <img alt="KLOTZ logo font" src="/docs/images/KLOTZ_font_bright.svg">
-</picture>
+# KLOTZ · раскладка TOTEM
 
-# ZMK CONFIG FOR THE KLOTZ SPLIT KEYBOARD
+Источник — `zmk-config-totem` на коммите `ee8a50d`. Основа — [KLOTZ](https://github.com/GEIGEIGEIST/zmk-config-klotz) на коммите `3965baf`. Активная раскладка находится в [config/klotz.keymap](config/klotz.keymap). Файл в каталоге платы служит запасным вариантом.
 
-[Here](https://github.com/GEIGEIGEIST/klotz) you can find the hardware files and build guide for the KLOTZ.
+## Большие пальцы
 
-KLOTZ is a 34 key column-staggered split keyboard running [ZMK](https://zmk.dev/). It supports a low profile encoder and three status LEDs on every side.
+| Положение от левого края к правому | Короткое нажатие | Удержание |
+| --- | --- | --- |
+| Слева снаружи | Tab | NAV, цифры и навигация |
+| Слева у центра | Пробел | Повтор пробела |
+| Справа у центра | Enter | Обычное удержание Enter |
+| Справа снаружи | Включает SYM до отпускания | SYM, символы |
 
-![KLOTZ layout](/docs/images/KLOTZ_layout.svg)
+Для ADJ сначала удерживай Tab и затем зажми Enter. Второй способ — удерживай SYM и затем зажми пробел. На ADJ доступны F1–F12 и управление Bluetooth. На этом слое R очищает сопряжение текущего профиля. Не используй её для проверки слоя.
 
+Для непрерывного удаления удерживай комбинацию C + V + B или N + M + запятая. Ещё один способ — сначала удерживай Tab, затем нажми крайнюю правую клавишу большого пальца (SYM). На слое NAV она работает как Backspace.
 
-## HOW TO USE
+## Перенос крайних клавиш
 
-- fork this repo
-- `git clone` your repo, to create a local copy on your PC (you can use the [command line](https://www.atlassian.com/git/tutorials) or [github desktop](https://desktop.github.com/))
-- adjust the klotz.keymap file (find all the keycodes on [the zmk docs pages](https://zmk.dev/docs/codes/))
-- `git push` your repo to your fork
-- on the GitHub page of your fork navigate to "Actions"
-- scroll down and unzip the `firmware.zip` archive that contains the latest firmware
-- connect the left half of the KLOTZ to your PC, press reset twice
-- the keyboard should now appear as a mass storage device
-- drag'n'drop the `klotz_left-nice_nano_v2-zmk.uf2` file from the archive onto the storage device
-- repeat this process with the right half and the `klotz_right-nice_nano_v2-zmk.uf2` file.
+| Функция | Действие |
+| --- | --- |
+| Win / Command | Enter + SYM на основном слое |
+| Esc | Q + W |
+| Апостроф, русская Э в стандартной ЙЦУКЕН | Точка + / на основном слое |
+| Обратная кавычка, русская Ё | NAV + X |
+| Delete | NAV + C |
+| Фиксация и снятие левого Alt | SYM + Z |
+| Тильда | SYM + Tab |
 
+## Сохранённые комбинации
 
-## KNOWN ISSUES
+Используй физические позиции QWERTY при любой раскладке ОС.
 
-- The encoder on the secondary side doesn't work yet. This is a limitation of ZMK.
-- The code for the status LEDs needs to be added.
+| Клавиши | Действие |
+| --- | --- |
+| Q + W | Esc |
+| S + D | Alt + 1, Project |
+| X + C | Alt + 9, Git |
+| D + F | Копировать |
+| F + G | Вставить |
+| A + S + D + V | Shift + Alt |
+| H + J + K | Фиксация и снятие Shift |
+| C + V + B | Backspace |
+| N + M + запятая | Backspace |
+| N + M + запятая + точка | Коротко — Command + Shift + 4, удержание — Print Screen |
 
+Модификаторы на A/S/D и K/L/точке с запятой сохранили настройки TOTEM. Для `&mt` порог удержания составляет 180 мс, интервал быстрого повтора и пауза перед удержанием — по 100 мс. Для `&lt` используются штатные тайминги ZMK. Для Win/Command нажми Enter и SYM одновременно на основном слое (в пределах 45 мс). Удерживай обе клавиши, пока нажимаешь третью, например пробел.
 
+## Сборка и проверка
 
+1. Сверь контроллер с [build.yaml](build.yaml). В проекте выбран `nice_nano_v2` для обеих половин. Левая половина — центральная. Проект рассчитан на ZMK v0.2. Подсветка остаётся на исходных выводах, энкодерам назначена громкость. Работа на устройстве требует проверки.
+2. Для сборки через GitHub Actions используй свой форк с включёнными Actions. Проверь `git remote -v` перед отправкой изменений. После коммита и отправки ветки открой Actions и скачай архив firmware успешной сборки.
+3. Сохрани прежнюю рабочую прошивку, если она есть. При совместимом загрузчике UF2 подключи по USB одну половину, дважды нажми Reset и скопируй UF2 для этой стороны. Повтори для второй половины. Используй файлы с именами klotz_left и klotz_right. Файл settings_reset для обычного обновления не нужен.
+4. В текстовом редакторе проверь ввод с обеих сторон. Удерживая Tab, нажми H/J/K/L для стрелок. Удерживая SYM, нажми K/L для квадратных скобок. Проверь оба способа включить ADJ на клавише U (F1). Проверь команды Project и Git в IDE.
 
+[Устройство и сборка KLOTZ](https://github.com/GEIGEIGEIST/KLOTZ) · [Документация ZMK](https://zmk.dev/docs/)
