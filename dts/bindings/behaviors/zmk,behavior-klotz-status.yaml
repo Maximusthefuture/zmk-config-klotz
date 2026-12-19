@@ -1,0 +1,11 @@
+description: KLOTZ three-channel indicator and split modifier snapshot
+compatible: "zmk,behavior-klotz-status"
+include: one_param.yaml
+
+properties:
+  pwms:
+    type: phandle-array
+    required: true
+  brightness-percent:
+    type: int
+    required: true

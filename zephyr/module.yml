@@ -1,0 +1,5 @@
+name: klotz-status
+build:
+  cmake: .
+  settings:
+    dts_root: .
