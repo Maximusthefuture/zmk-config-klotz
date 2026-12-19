@@ -1,5 +1,9 @@
 # KLOTZ · раскладка TOTEM
 
+**[Интерактивная карта клавиш и энкодеров](docs/index.html)** · [Скачать HTML](https://github.com/Maximusthefuture/zmk-config-klotz/raw/refs/heads/master/docs/index.html?download=1)
+
+Открой `docs/index.html` в браузере. Выбери BASE, NAV, SYM или ADJ и нажми на клавишу, энкодер или комбинацию. Карта работает без интернета, поддерживает подписи EN и RU и печать всех четырёх слоёв.
+
 Источник — `zmk-config-totem` на коммите `ee8a50d`. Основа — [KLOTZ](https://github.com/GEIGEIGEIST/zmk-config-klotz) на коммите `3965baf`. Активная раскладка находится в [config/klotz.keymap](config/klotz.keymap). Файл в каталоге платы служит запасным вариантом.
 
 ## Большие пальцы
