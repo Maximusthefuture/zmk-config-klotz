@@ -1,0 +1,7 @@
+description: KLOTZ indicator commands and tracked key toggles
+compatible: "zmk,behavior-klotz-command"
+include: two_param.yaml
+properties:
+  toggle:
+    type: phandle
+    required: true

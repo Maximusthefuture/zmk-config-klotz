@@ -31,6 +31,11 @@
 
 / {
     behaviors {
+        kcmd: klotz_led_commands {
+            compatible = "zmk,behavior-klotz-command";
+            #binding-cells = <2>;
+            toggle = <&kt>;
+        };
         wheel: wheel {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -59,7 +64,7 @@
         };
 
         toggleshift {
-            bindings = <&kt LEFT_SHIFT>;
+            bindings = <&kcmd 5 LEFT_SHIFT>;
             key-positions = <15 16 17>;
         };
 
@@ -145,7 +150,7 @@
             bindings = <
                 &kp EXCL      &kp AT                &kp HASH    &kp DLLR                   &kp PRCNT                       &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR
                 &kp RA(A)     &kp LS(LSHIFT)        &kp RA(S)   &mt LG(LS(LEFT)) LG(LEFT)  &mt LG(LS(RIGHT)) LG(RIGHT)     &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH
-                &kt LEFT_ALT  &kp LC(LEFT_CONTROL)  &kp K_MUTE  &kp C_VOLUME_DOWN          &kp C_VOLUME_UP                 &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE
+                &kcmd 5 LEFT_ALT  &kp LC(LEFT_CONTROL)  &kp K_MUTE  &kp C_VOLUME_DOWN          &kp C_VOLUME_UP                 &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE
                                                                 &kp TILDE   &mo ADJ   &trans   &trans
             >;
             // Redo / undo (IntelliJ IDEA), zoom in / out (browser).
@@ -155,12 +160,13 @@
             >;
         };
 
+        // W/S hold battery/link, D cycles STATUS/ECO/OFF, X switches off.
         adjust_layer {
             label = "ADJ";
             bindings = <
-                &sys_reset   &none  &out OUT_TOG  &bt BT_CLR    &bt BT_SEL 0     &trans  &kp F1  &kp F2   &kp F3   &kp F4
-                &bootloader  &none  &none         &trans        &bt BT_SEL 1     &trans  &kp F5  &kp F6   &kp F7   &kp F8
-                &trans       &none  &none         &bt BT_SEL 3  &bt BT_SEL 2     &trans  &kp F9  &kp F10  &kp F11  &kp F12
+                &sys_reset   &kcmd 1 0  &out OUT_TOG  &bt BT_CLR    &bt BT_SEL 0     &trans  &kp F1  &kp F2   &kp F3   &kp F4
+                &bootloader  &kcmd 2 0  &kcmd 3 0         &trans        &bt BT_SEL 1     &trans  &kp F5  &kp F6   &kp F7   &kp F8
+                &trans       &kcmd 4 0  &none         &bt BT_SEL 3  &bt BT_SEL 2     &trans  &kp F9  &kp F10  &kp F11  &kp F12
                                                   &trans   &trans   &trans   &trans
             >;
             // ADJ keeps volume on both sides.

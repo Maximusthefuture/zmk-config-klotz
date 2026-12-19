@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KLOTZ · Симулятор индикаторов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f2f4ef;font:16px/1.45 'Segoe UI',sans-serif;--lime:#d4fa87;--muted:#a9b1b5}main{max-width:960px;margin:auto;padding:26px 22px 32px}
+header,section,.modes,.bar,.controls,.actions,.leds,.samples{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar,section{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:21px}small,.tag,kbd,output{font:600 13px Consolas,monospace;letter-spacing:.04em}small,.tag,output{color:var(--lime)}.tag{border:1px solid #41483b;border-radius:6px;padding:5px 9px}button,select{font:inherit;font-size:14px;background:#22272b;color:#e9eeee;cursor:pointer;border:1px solid #383f43;border-radius:9px;padding:10px 14px;transition:background .16s}button:hover{border-color:#aab6a4}button[aria-pressed=true]{color:#172013;background:var(--lime);border-color:transparent}button:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.modes{gap:5px}.modes button{font:600 13px Consolas;padding:8px 12px}.stage{background:radial-gradient(ellipse at 50% -20%,#30373b,#1b2024 70%);border:1px solid #373d42;border-radius:20px;padding:20px 28px 23px}.halves{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:16px auto 8px;max-width:780px}.leds{justify-content:center;gap:13%;margin-bottom:12px;flex-wrap:nowrap}.dot{background:#090c0e;width:clamp(13px,2.1vw,19px);aspect-ratio:1;border-radius:50%;box-shadow:0 1px #596066,inset 0 2px 4px #000;position:relative}.dot i{display:block;position:absolute;inset:2px;background:white;box-shadow:0 0 9px 3px #fffc,0 0 27px 9px #d4edff66;border-radius:50%;opacity:0}svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 4px #0004)}.read{text-align:center;color:#edf1ed;font-size:15px;font-weight:600}.explain{min-height:48px;color:var(--muted);font-size:15px;max-width:690px;margin-top:4px}.bar{font-size:13px;color:var(--muted)}.actions{margin:20px 0 17px;gap:7px}.actions button{flex:auto}.controls{gap:14px;min-height:82px;border:1px solid #343b40;border-radius:14px;padding:15px 18px;background:#181c1f}.controls label{flex:1;min-width:125px;font-size:14px}input[type=range]{display:block;margin:10px 0;width:100%;accent-color:var(--lime)}output{float:right}kbd{background:#30363a;color:#f3f5f6;border:1px solid #495055;border-radius:5px;padding:4px 7px;white-space:nowrap}footer{color:var(--muted);font-size:13px;margin-top:17px}footer div{line-height:2.3}select{max-width:100%}section{padding-top:14px;border-top:1px solid #394145}.sample{margin:12px 0}.sub{font-size:13px;color:var(--muted)}
+@media(max-width:620px){main{padding:14px 12px}.stage{padding:14px 12px}.read{font-size:12px}.actions{margin:12px 0}.actions button{padding:10px 8px}.halves{gap:3%}h2{font-size:18px}.controls{padding:12px}.bar{font-size:12px}.explain{font-size:14px}.controls label{min-width:100px}header{margin-bottom:12px}.modes{width:100%}.modes button{flex:1}.tag{font-size:11px}}
+</style>
+<main><header><h1>KLOTZ <span style="font-weight:400;color:#adb6bb">/ Индикаторы</span></h1><div class="modes" id="modes"></div></header>
+<div class="stage"><div class="bar"><small>ЭТАП 01 &nbsp; / &nbsp; СИМУЛЯТОР</small><span>Белые LED · ШИМ 5%</span></div>
+<div class="halves" id="board"></div>
+<section><h2 id="title"></h2><kbd id="keys"></kbd></section><p class="explain" id="desc"></p></div>
+<nav class="actions" id="actions"></nav>
+<div id="controls" class="controls"></div>
+<footer><div><kbd>Tab → Enter</kbd> или <kbd>SYM → Space</kbd> Удерживай обе клавиши для входа в ADJ.</div><div><kbd>ADJ + D</kbd> STATUS → ECO → OFF → STATUS &nbsp; · &nbsp; <kbd>ADJ + X</kbd> Выключить</div><p>Выбери сценарий, чтобы увидеть сигнал. Заряд и соединение заданы для примера. Яркость на экране условная. В симуляторе выбранный сценарий остаётся активным, пока ты не выберешь другой.</p></footer></main>
+<script>
+const $=id=>document.getElementById(id),modes=['STATUS','ECO','OFF'],scenes=['Заряд','Bluetooth','Связь половин','Модификаторы','Энкодеры','Слои','Включение'];
+let mode=0,scene=0,pct=[82,24],profile=1,bt=0,mods=[0,2,1],layer=1,started=0,side=0;
+for(let i=0;i<2;i++){
+ let keys='',rows=i?['YUIOP','HJKL;','NM,./']:['QWERT','ASDFG','ZXCVB'];
+ for(let r=0;r<3;r++)for(let c=0;c<5;c++){
+ let k=rows[r][c],x=12+c*54+(i?48:0),y=10+[21,7,0,6,12][i?4-c:c]+r*46;
+ keys+='<g transform="translate('+x+' '+y+')"><rect y="4" width="48" height="40" rx="8" fill="#0d1012"/><rect width="48" height="40" rx="8" stroke="#52595c" fill="#373e43"/><text id="k'+k+'" x="24" y="25" text-anchor="middle" font-family="Consolas" font-size="14" fill="#c5ced1">'+k+'</text></g>'}
+ let knob=i?27:307;
+ keys+='<g transform="translate('+knob+' 76)"><circle r="21" fill="#0d1113" stroke="#697176" stroke-width="2" stroke-dasharray="2 2"/><circle r="17" fill="#41494e"/><path d="M0 -15V-6" stroke="#d4fa87" stroke-width="3"/></g>';
+ for(let j=0;j<2;j++)keys+='<g transform="translate('+((i?4:202)+j*63)+' '+(158+(i?1-j:j)*12)+') rotate('+(i?-10:10)+' 30 18)"><rect width="58" height="36" rx="7" fill="#424b50" stroke="#566167"/><text x="29" y="22" font-size="12" text-anchor="middle" fill="#e2eaee">'+(i?['Enter','SYM']:['Tab','Space'])[j]+'</text></g>';
+ $('board').innerHTML+='<div><div class="leds">'+('<span class="dot"><i></i></span>').repeat(3)+'</div><svg viewBox="0 0 334 220" aria-label="'+(i?'Правая':'Левая')+' половина">'+keys+'</svg><div class="read" id="read'+i+'"></div></div>'}
+const lamps=[...document.querySelectorAll('.dot i')];
+function button(txt,fn,on){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',String(on));return b}
+function pick(s){scene=s;started=performance.now();draw()}
+function draw(){
+ $('modes').replaceChildren(...modes.map((x,i)=>button(x,()=>{mode=i;pick(scene)},mode===i)));
+ $('actions').replaceChildren(...scenes.map((x,i)=>button(x,()=>pick(i),scene===i)));
+ let c=$('controls');c.replaceChildren();
+ if(scene===0)for(let i=0;i<2;i++){let l=document.createElement('label');l.innerHTML=(i?'Правая':'Левая')+' половина <output>'+pct[i]+'%</output><input aria-label="'+(i?'Правая':'Левая')+'" type="range" min="0" max="100" value="'+pct[i]+'">';l.querySelector('input').oninput=e=>{pct[i]=+e.target.value;l.querySelector('output').textContent=pct[i]+'%';caption()};c.append(l)}
+ if(scene===1){let sel=document.createElement('select');sel.setAttribute('aria-label','Профиль');for(let i=0;i<4;i++)sel.add(new Option('BT '+i,i,false,i===profile));sel.onchange=()=>{profile=+sel.value;caption()};c.append(sel);['Подключён','Ожидание','Свободен'].forEach((x,i)=>c.append(button(x,()=>{bt=i;pick(1)},i===bt)))}
+ if(scene===2||scene===6)c.append(button('↻  Повторить сигнал',()=>pick(scene)));
+ if(scene===3)['Alt','Shift','Ctrl'].forEach((x,i)=>c.append(button(x+' · '+['выкл.','удержание','фиксация'][mods[i]],()=>{mods[i]=(mods[i]+1)%(i===2?2:3);draw()},mods[i]>0)));
+ if(scene===4)['Левый','Правый'].forEach((x,i)=>c.append(button('↻  '+x+' энкодер',()=>{side=i;pick(4)})));
+ if(scene===5)['BASE','NAV','SYM','ADJ'].forEach((x,i)=>c.append(button(x,()=>{layer=i;pick(5)},layer===i)));
+ caption()
+}
+function caption(){
+ let data=[
+ ['Заряд двух половин','ADJ + W','Один диод при 0–33%, два при 34–66%, три от 67%. При 15% и ниже первый мигает. Два крайних означают, что измерения ещё нет.',...pct.map((x,i)=>(i?'Правая':'Левая')+' · '+x+'%')],
+ ['Состояние Bluetooth','ADJ + S','Обе стороны дублируют номер выбранного профиля. Ровный свет означает подключение, плавная пульсация — ожидание, мигание — свободный слот.','BT '+profile,['Подключён','Ожидание','Свободен'][bt]],
+ ['Потеря связи между половинами','Автоматически','При обрыве связи два крайних диода справа вспыхнут трижды. Если правая половина обесточена, она не сможет показать сигнал.','Левая · BASE','Правая · связь потеряна'],
+ ['Модификаторы','SYM + Z / H + J + K','Нажимай кнопки ниже. Удерживаемые модификаторы светятся ровно. Фиксируемые Alt и Shift плавно пульсируют.','Левая · BASE','Alt  /  Shift  /  Ctrl'],
+ ['Вращение энкодера','Любой слой','При вращении крайние диоды на своей половине меняют состояние на 90 мс. Повтори нажатием на кнопку ниже.','Громкость на BASE','Прокрутка на BASE'],
+ ['Слои и профили','Удержание слоя','Слева виден активный слой. На ADJ справа показан номер профиля, выбранного на вкладке Bluetooth.',['BASE','NAV','SYM','ADJ'][layer],layer===3?'BT '+profile:'Нет модификаторов'],
+ ['Волна при включении','После запуска','За 0,96 секунды свет проходит по трём диодам и возвращается. При перезапуске прошивка начинает в режиме STATUS.','Левая половина','Правая половина']][scene];
+ if(mode===2)data=['Индикация выключена','ADJ + D','При OFF погашены и предупреждения. Вернись в STATUS кнопкой сверху.','Выкл.','Выкл.'];
+ else if(mode===1&&scene>2)data=['Экономичный режим','ADJ + D','В ECO работают запросы заряда и Bluetooth, предупреждения о низком заряде и потере связи. Остальные эффекты отключены.','ECO','ECO'];
+ ['title','keys','desc','read0','read1'].forEach((x,i)=>$(x).textContent=data[i]);
+ for(let k of ['W','S'])$('k'+k).setAttribute('fill',mode!==2&&scene===(k==='W'?0:1)?'#d4fa87':'#c5ced1')
+}
+function frame(now){let t=Math.max(0,now-started),pulse=.2+.8*(1-Math.abs(t%1600-800)/800),m=[0,0],b=[0,0],prof=[1,2,4,7][profile];
+ if(scene===0)m=pct.map(x=>x<=15&&t%480>=240?0:x<34?1:x<67?3:7);
+ if(scene===1){m.fill(bt===2&&t%360>=180?0:prof);if(bt===1)b.fill(prof)}
+ if(scene===2&&t<780&&t%260<130)m[1]=5;
+ if(scene===3)mods.forEach((x,i)=>{if(x)m[1]|=1<<i;if(x===2)b[1]|=1<<i});
+ if(scene===4&&t<90)m[side]=5;
+ if(scene===5)m=[[0,1,2,4][layer],layer===3?prof:0];
+ lamps.forEach((el,i)=>{let h=i<3?0:1,j=i%3,lit=m[h]&(1<<j)?(b[h]&(1<<j)?pulse:1):0;
+ if(scene===6)lit=Math.max(0,...[0,1,2,1,0].map((k,n)=>k===j?1-Math.abs(t/160-(n+1)):0));
+ el.style.opacity=mode===2||mode===1&&scene>2?0:lit});requestAnimationFrame(frame)}
+pick(0);requestAnimationFrame(frame)
+</script></html>
