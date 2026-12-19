@@ -152,5 +152,6 @@ static const struct behavior_driver_api status_api = {
     .binding_pressed = apply_snapshot,
     .locality = BEHAVIOR_LOCALITY_GLOBAL,
 };
-BEHAVIOR_DT_INST_DEFINE(0, NULL, NULL, NULL, NULL, POST_KERNEL,
-                        CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &status_api);
+// pwm0 initializes at POST_KERNEL. Register kled after it, before ZMK's
+// normal APPLICATION hooks enumerate behaviors.
+BEHAVIOR_DT_INST_DEFINE(0, NULL, NULL, NULL, NULL, APPLICATION, 0, &status_api);
